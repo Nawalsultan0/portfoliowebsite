@@ -116,6 +116,23 @@ svg.i.stroke{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;s
 .proj-stack{display:flex;flex-wrap:wrap;gap:6px;padding-top:.75rem;border-top:1px solid var(--border)}
 .stack-tag{font-family:'Fira Code',monospace;font-size:11px;color:var(--text-dim);padding:2px 8px}
 
+/* 3D TILT */
+.projects-grid{perspective:1200px}
+.proj-card.tilt{transform-style:preserve-3d;will-change:transform;transition:transform .15s ease-out,border-color .25s,box-shadow .25s}
+.proj-card.tilt.reveal.visible:hover{transform:none}
+.proj-card.tilt .proj-icon{transform:translateZ(40px)}
+.proj-card.tilt .proj-title{transform:translateZ(30px)}
+.proj-card.tilt .proj-badge,.proj-card.tilt .proj-links-top{transform:translateZ(25px)}
+.proj-card.tilt .proj-stack{transform:translateZ(15px)}
+.proj-card.tilt .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(0,212,170,.18),transparent 55%)}
+.proj-card.tilt:hover .glare{opacity:1}
+.proj-links-top .lbl{font-family:'Fira Code',monospace;font-size:11px;margin-left:4px}
+.proj-links-top a{display:flex;align-items:center}
+@media(hover:none){.proj-card.tilt{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.proj-card.tilt{transform:none!important}}
+
+
+
 /* EDUCATION */
 #education{background:var(--bg2)}
 .edu-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:2rem;display:flex;gap:1.5rem;align-items:flex-start;transition:border-color .2s}
@@ -384,6 +401,31 @@ footer span{color:var(--teal)}
           <span class="stack-tag">React Native</span><span class="stack-tag">Node.js</span><span class="stack-tag">Socket.io</span><span class="stack-tag">Gemini AI</span><span class="stack-tag">JWT</span><span class="stack-tag">MongoDB</span><span class="stack-tag">Expo</span>
         </div>
       </div>
+
+             <div class="proj-card reveal tilt">
+        <div class="glare"></div>
+        <div class="proj-top">
+          <div class="proj-icon">🩺</div>
+          <div class="proj-links-top">
+            <a href="https://github.com/Nawalsultan0" target="_blank" rel="noopener" title="GitHub"><svg class="i"><use href="#gh"/></svg></a>
+            <a href="https://prescipto-frontend.vercel.app/" target="_blank" rel="noopener" title="Patient App (Live Demo)"><svg class="i stroke"><use href="#ext"/></svg></a>
+            <a href="https://prescipto-admin.vercel.app/" target="_blank" rel="noopener" title="Admin &amp; Doctor Panel"><svg class="i stroke"><use href="#srv"/></svg></a>
+            <a href="https://prescripto-backend-tan.vercel.app/" target="_blank" rel="noopener" title="Backend API"><svg class="i stroke"><use href="#srv"/></svg></a>
+          </div>
+        </div>
+        <div class="proj-badge">Full Stack · Live</div>
+        <div class="proj-title">Prescripto – Doctor Appointment Booking Platform</div>
+        <ul class="proj-points">
+          <li>Engineered a multi-role healthcare platform (Patient, Doctor, and Admin portals) with role-based JWT authentication and protected routes.</li>
+          <li>Built a responsive patient app with React.js, Tailwind CSS, and Context API for specialty filtering, real-time appointment booking/cancellation, and Stripe payment verification, with Cloudinary media storage.</li>
+          <li>Developed Admin and Doctor dashboards with live revenue and booking analytics, doctor onboarding, availability toggles, and end-to-end appointment management.</li>
+        </ul>
+        <div class="proj-stack">
+          <span class="stack-tag">MongoDB</span><span class="stack-tag">Express.js</span><span class="stack-tag">React</span><span class="stack-tag">Node.js</span><span class="stack-tag">JWT</span><span class="stack-tag">Stripe</span><span class="stack-tag">Cloudinary</span><span class="stack-tag">Tailwind</span>
+        </div>
+      </div>
+
+
 
       <div class="proj-card reveal">
         <div class="proj-top">
